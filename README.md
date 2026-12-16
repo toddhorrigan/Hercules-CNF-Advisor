@@ -1,3 +1,7 @@
+# Codes by Copilot however it was designed by Tatertodd
+
+I designed Hercules CNF Advisor, while Copilot wrote the code. The idea grew out of my own struggles to configure and debug the Hercules CNF file, where I failed more often than I liked. I had Copilot pull the necessary parameter data from the Hercules User Reference manual so the tool could validate any CNF file. I built it in Visual Studio 2026 Professional, treating Copilot as just another tool. My goal was simple: a quick, no-frills solution that produced a successful build, with no all-nighters. And it works.
+
 # Hercules CNF Advisor
 
 A Windows desktop application for opening, reviewing, editing, validating, and saving Hercules `.CNF` configuration files.
