@@ -1,0 +1,327 @@
+# Hercules TK5 Unscrambled Configuration File
+# Generated on: 2026-09-13 20:34:16
+# Source Root File: K:\mvs-tk5\conf\tk5.cnf
+#----------------------------------------------------------------------
+
+#**********************************************************************
+#***                                                                ***
+#*** File:    tk5.cnf                                               ***
+#***                                                                ***
+#*** Purpose: Hercules configuration file for MVS 3.8j TK5          ***
+#***                                                                ***
+#*** Updated: 2023/05/30                                            ***
+#***                                                                ***
+#**********************************************************************
+MSGLEVEL -EMSGLOC
+#
+CPUSERIAL 000611
+CPUMODEL 3033
+MAINSIZE 16
+XPNDSIZE 0
+CNSLPORT 3270
+ARCHLVL S/370
+TZOFFSET -0500
+HTTP PORT 8038
+HTTP ROOT hercules/httproot
+HTTP START
+NUMCPU 1
+MAXCPU 1
+OSTAILOR QUIET
+DIAG8CMD ENABLE ECHO
+# .-----------------------------Device number
+# |    .------------------------Device type
+# |    |   .--------------------File name
+# |    |   |
+# V    V   V
+#--- ---- --------------------
+#
+# TK5 DASD
+#
+0390 3390 dasd/tk5res.390 cu=3990
+0391 3390 dasd/tk5cat.391 cu=3990
+0392 3390 dasd/tk5dlb.392 cu=3990
+0380 3380 dasd/int001.380 cu=3880
+0190 3390 dasd/tso001.190 cu=3990
+0191 3390 dasd/tso002.191 cu=3990
+0192 3390 dasd/tso003.192 cu=3990
+0248 3350 dasd/page00.248 cu=3830
+0249 3350 dasd/spool0.249 cu=3830
+0290 3390 dasd/work01.290 cu=3990
+0291 3390 dasd/work02.291 cu=3990
+0292 3390 dasd/work03.292 cu=3990
+0293 3390 dasd/work04.293 cu=3990
+0298 3390 dasd/tk5001.298 cu=3990
+0299 3390 dasd/tk5002.299 cu=3990
+#
+# CBT DASD
+#
+# --- Begin Include: conf/cbt_dasd.cnf ---
+#
+# CBT DASD place holder
+#
+
+# --- End Include: conf/cbt_dasd.cnf ---
+#
+# Source DASD
+#
+# --- Begin Include: conf/source_dasd.cnf ---
+#
+# Source DASD place holder
+#
+# --- End Include: conf/source_dasd.cnf ---
+#
+# unit record devices
+#
+0002 3211 prt/prt002.txt
+000E 1403 prt/prt00e.txt
+000C 3505 3505 sockdev ascii trunc eof
+000D 3525 pch/pch00d.txt ascii
+0480 3420 *
+010C 3505 jcl/dummy eof ascii trunc
+010D 3525 pch/pch10d.txt ascii
+000F 1403 prt/prt00f.txt
+030E 1403 log/hardcopy.log
+#
+# consoles
+#
+# --- Begin Include: conf/intcons.cnf ---
+#
+# console definition for use with
+# MVS 3.8j TK4- unattended operations.
+#
+0009 3215-C
+# --- End Include: conf/intcons.cnf ---
+#
+# local 3270 devices (VTAM)
+#
+00C0 3270
+00C1 3270
+00C2 3270
+00C3 3270
+00C4 3270
+00C5 3270
+00C6 3270
+00C7 3287
+#
+# local 3270 terminals (TCAM)
+#
+03C0 3270 TCAM
+03C1 3270 TCAM
+03C2 3270 TCAM
+03C3 3270 TCAM
+03C4 3270 TCAM
+03C5 3270 TCAM
+03C6 3270 TCAM
+03C7 3270 TCAM
+#
+# optional devices
+#
+# --- Begin Include: conf/tk5_default.cnf ---
+#**********************************************************************
+#***                                                                ***
+#*** File:    tk5_default.cnf                                       ***
+#***                                                                ***
+#*** Purpose: Optional devices for MVS 3.8j TK5                     ***
+#***          default configuration                                 ***
+#***                                                                ***
+#*** Updated: 2023/05/30                                            ***
+#***                                                                ***
+#**********************************************************************
+#
+# CTCs for MVSDDT
+#
+0610 CTCT 17610 127.0.0.1 18610 1024
+0611 CTCT 17611 127.0.0.1 18611 1024
+#
+# NCP VTAM
+#
+0660 3705 lport=37051 locncpnm=N07 rmtncpnm=N08 unitsz=252 ackspeed=1000
+0661 3705 lport=37052 locncpnm=N10 rmtncpnm=N11 idblk=017 idnum=00018 locsuba=10 rmtsuba=11 unitsz=252 ackspeed=1000
+0662 3705 lport=37053 locncpnm=N12 rmtncpnm=N13 idblk=017 idnum=00019 locsuba=12 rmtsuba=13 unitsz=252 ackspeed=1000
+0663 3705 lport=37054 locncpnm=N14 rmtncpnm=N15 idblk=017 idnum=0001a locsuba=14 rmtsuba=15 unitsz=252 ackspeed=1000
+#
+# NCP TCAM
+#
+0664 3705 lport=37055 locncpnm=T07 rmtncpnm=T08 unitsz=252
+0665 3705 lport=37056 locncpnm=T10 rmtncpnm=T11 idblk=017 idnum=00018 locsuba=10 rmtsuba=11 unitsz=252
+0666 3705 lport=37057 locncpnm=T12 rmtncpnm=T13 idblk=017 idnum=00019 locsuba=12 rmtsuba=13 unitsz=252
+0667 3705 lport=37058 locncpnm=T14 rmtncpnm=T15 idblk=017 idnum=0001a locsuba=14 rmtsuba=15 unitsz=252
+#
+# 3791L
+#
+0668 3705 emu3791=yes lport=37911 locsuba=3 unitsz=252 ackspeed=1000
+0669 3705 emu3791=yes lport=37912 locsuba=3 unitsz=252 ackspeed=1000
+066A 3705 emu3791=yes lport=37913 locsuba=3 unitsz=252 ackspeed=1000
+066B 3705 emu3791=yes lport=37914 locsuba=3 unitsz=252 ackspeed=1000
+#
+# RJE stations
+#
+0670 2703 dial=in lport=37801 lnctl=bsc
+0671 2703 dial=in lport=37802 lnctl=bsc
+0672 2703 dial=in lport=37803 lnctl=bsc
+0673 2703 dial=in lport=37804 lnctl=bsc
+#
+# TTY terminals (3335, TWX)
+#
+0680 2703 dial=in lport=33351 lnctl=tele2 uctrans=yes term=tty skip=88C9DF
+0681 2703 dial=in lport=33352 lnctl=tele2 uctrans=yes term=tty skip=88C9DF
+0682 2703 dial=in lport=33353 lnctl=tele2 uctrans=yes term=tty skip=88C9DF
+0683 2703 dial=in lport=33354 lnctl=tele2 uctrans=yes term=tty skip=88C9DF
+#
+# 2741 terminals using correspondence code
+#
+0688 2703 dial=in lport=27411 lnctl=ibm1 term=2741 skip=5EDE code=corr
+0689 2703 dial=in lport=27412 lnctl=ibm1 term=2741 skip=5EDE code=corr
+068A 2703 dial=in lport=27413 lnctl=ibm1 term=2741 skip=5EDE code=corr
+068B 2703 dial=in lport=27414 lnctl=ibm1 term=2741 skip=5EDE code=corr
+#
+# 2741 terminals using EBCD (Papertape PTTP/8) code
+#
+068C 2703 dial=in lport=27415 lnctl=ibm1 term=2741 skip=5EDE code=ebcd
+068D 2703 dial=in lport=27416 lnctl=ibm1 term=2741 skip=5EDE code=ebcd
+068E 2703 dial=in lport=27417 lnctl=ibm1 term=2741 skip=5EDE code=ebcd
+068F 2703 dial=in lport=27418 lnctl=ibm1 term=2741 skip=5EDE code=ebcd
+# --- End Include: conf/tk5_default.cnf ---
+#
+# TK5 updates
+#
+# --- Begin Include: conf/tk5_updates.cnf ---
+#**********************************************************************
+#***                                                                ***
+#*** File:    tk5_updates.cnf                                       ***
+#***                                                                ***
+#*** Purpose: Include TK5 configuration updates                     ***
+#***                                                                ***
+#*** Updated: 2023/05/30                                            ***
+#***                                                                ***
+#**********************************************************************
+# --- Begin Include: conf/tk5_updates/01 ---
+#
+# set TIMERINT to 10000 to reduce
+# overhead in tickless systems
+#
+TIMERINT 10000
+# --- End Include: conf/tk5_updates/01 ---
+# --- Begin Include: conf/tk5_updates/02 ---
+#
+# set CCKD options
+#
+cckd gcint=10,fsync=0
+#
+# load s37x if requested
+#
+#
+#
+# load dyncrypt if requested
+#
+#
+# --- End Include: conf/tk5_updates/02 ---
+# --- Begin Include: conf/tk5_updates/03 ---
+facility enable HERC_370_EXTENSION
+facility enable 017_MSA
+facility enable 076_MSA_EXTENSION_3
+facility enable 077_MSA_EXTENSION_4
+facility enable HERC_MSA_EXTENSION_1
+facility enable HERC_MSA_EXTENSION_2
+facility enable HERC_TCPIP_EXTENSION
+facility enable HERC_TCPIP_PROB_STATE
+# --- End Include: conf/tk5_updates/03 ---
+# --- Begin Include: conf/tk5_updates/04 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/04 ---
+# --- Begin Include: conf/tk5_updates/05 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/05 ---
+# --- Begin Include: conf/tk5_updates/06 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/06 ---
+# --- Begin Include: conf/tk5_updates/07 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/07 ---
+# --- Begin Include: conf/tk5_updates/08 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/08 ---
+# --- Begin Include: conf/tk5_updates/09 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/09 ---
+# --- Begin Include: conf/tk5_updates/10 ---
+# reserved for future use
+# --- End Include: conf/tk5_updates/10 ---
+# --- End Include: conf/tk5_updates.cnf ---
+#
+# local updates
+#
+# --- Begin Include: conf/local.cnf ---
+#**********************************************************************
+#***                                                                ***
+#*** File:    local.cnf                                             ***
+#***                                                                ***
+#*** Purpose: Include local configuration files                     ***
+#***                                                                ***
+#*** Updated: 2020/05/15                                            ***
+#***                                                                ***
+#**********************************************************************
+# --- Begin Include: local_conf/tcpnje ---
+#**********************************************************************
+#***                                                                ***
+#*** File:    tcpnje                                                ***
+#***                                                                ***
+#*** Purpose: Define TCPNJE lines                                   ***
+#***                                                                ***
+#***          For each NJE node connected directly to this node     ***
+#***          (aka NJE link) one line must be defined, using device ***
+#***          addresses in the range from 090 to 097. Uncomment     ***
+#***          and modify the template lines below to match your     ***
+#***          NJE network configuration.                            ***
+#***                                                                ***
+#*** Updated: 2020/05/15                                            ***
+#***                                                                ***
+#**********************************************************************
+#  +------------------------------------------------------------------------------- MVS device address (cuu) for this TCPNJE link
+#  |                        +------------------------------------------------------ NJE nodename of local system
+#  |                        |              +--------------------------------------- NJE nodename of remote system
+#  |                        |              |           +--------------------------- port to listen at for incoming connections
+#  |                        |              |           |        +------------------ port to connect to at remote host
+#  |                        |              |           |        |               +-- IP address of remote host
+#  |                        |              |           |        |               |
+#  v                        v              v           v        v               v
+# 0090 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0091 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0092 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0093 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0094 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0095 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0096 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# 0097 tcpnje 2703 lnode=LLLLLLLL rnode=RRRRRRRR lport=LP rport=RP rhost=III.III.III.III
+# --- End Include: local_conf/tcpnje ---
+# --- Begin Include: local_conf/01 ---
+# reserved for future use
+# --- End Include: local_conf/01 ---
+# --- Begin Include: local_conf/02 ---
+# reserved for future use
+# --- End Include: local_conf/02 ---
+# --- Begin Include: local_conf/03 ---
+# reserved for future use
+# --- End Include: local_conf/03 ---
+# --- Begin Include: local_conf/04 ---
+# reserved for future use
+# --- End Include: local_conf/04 ---
+# --- Begin Include: local_conf/05 ---
+# reserved for future use
+# --- End Include: local_conf/05 ---
+# --- Begin Include: local_conf/06 ---
+# reserved for future use
+# --- End Include: local_conf/06 ---
+# --- Begin Include: local_conf/07 ---
+# reserved for future use
+# --- End Include: local_conf/07 ---
+# --- Begin Include: local_conf/08 ---
+# reserved for future use
+# --- End Include: local_conf/08 ---
+# --- Begin Include: local_conf/09 ---
+# reserved for future use
+# --- End Include: local_conf/09 ---
+# --- Begin Include: local_conf/10 ---
+# reserved for future use
+# --- End Include: local_conf/10 ---
+# --- End Include: conf/local.cnf ---
